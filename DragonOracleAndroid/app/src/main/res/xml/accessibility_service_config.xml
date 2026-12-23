@@ -1,6 +1,9 @@
-<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeAllMask"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:notificationTimeout="100"
     android:canPerformGestures="true"
-    android:description="Cho phép Dragon Oracle chạm vào vị trí thẻ theo yêu cầu của bạn." />
+    android:description="@string/accessibility_description"
+    android:settingsActivity="com.dragonoracle.android.MainActivity" />
