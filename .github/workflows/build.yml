@@ -22,7 +22,9 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platforms;android-35 platform-tools build-tools;35.0.0
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -31,10 +33,11 @@ jobs:
 
       - name: Build APK
         run: gradle assembleDebug
+        working-directory: DragonOracleAndroid
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Dragon-Oracle-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: DragonOracleAndroid/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
